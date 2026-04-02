@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoiceBridge AI — Record</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/app.js"></script>
+  <script src="js/recorder.js" defer></script>
+</head>
+<body>
+  <div class="noise-overlay"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <nav class="page-nav">
+    <a href="index.html" class="page-nav-brand">◈ VoiceBridge AI</a>
+    <div class="page-nav-links">
+      <a href="index.html">Home</a>
+    </div>
+  </nav>
+
+  <!-- Progress -->
+  <div class="progress-bar">
+    <div class="prog-step active">
+      <div class="prog-dot">1</div>
+      <span class="prog-label">Record</span>
+    </div>
+    <div class="prog-line"></div>
+    <div class="prog-step">
+      <div class="prog-dot">2</div>
+      <span class="prog-label">Transcribe</span>
+    </div>
+    <div class="prog-line"></div>
+    <div class="prog-step">
+      <div class="prog-dot">3</div>
+      <span class="prog-label">Refine</span>
+    </div>
+    <div class="prog-line"></div>
+    <div class="prog-step">
+      <div class="prog-dot">4</div>
+      <span class="prog-label">Translate</span>
+    </div>
+  </div>
+
+  <div class="page-wrap">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🎙️</div>
+        <div>
+          <div class="card-title">Step 1 — Audio Input</div>
+          <div class="card-subtitle">Record your voice or upload an audio file</div>
+        </div>
+      </div>
+
+      <!-- Microphone -->
+      <div class="record-center">
+        <div class="mic-ring">
+          <div class="mic-ring-pulse" id="ringPulse"></div>
+          <button id="recordBtn">🎤</button>
+        </div>
+        <span id="recordStatus">Idle — tap to record</span>
+        <div class="timer-display" id="timer" style="display:none;">0:00</div>
+        <div class="waveform-container" id="waveform" style="display:none;">
+          <span style="color:var(--text-dim);font-size:0.8rem;">Listening…</span>
+        </div>
+      </div>
+
+      <div class="divider">or upload a file</div>
+
+      <!-- File Upload -->
+      <div>
+        <label class="field-label">Audio File</label>
+        <div class="upload-zone" onclick="document.getElementById('audioFile').click()">
+          <div class="upload-zone-icon">📂</div>
+          <p><span>Click to browse</span> or drag & drop</p>
+          <small>MP3, WAV, M4A, OGG — up to 200 MB</small>
+          <input type="file" id="audioFile" accept="audio/*" style="display:none;" onchange="handleFileSelect(this)">
+        </div>
+        <p id="fileLabel" style="font-size:0.82rem;color:var(--text-muted);margin-top:10px;display:none;"></p>
+      </div>
+
+      <div class="action-row" style="margin-top:2rem;">
+        <button class="btn-primary" onclick="sendAudio()">Transcribe Audio →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function handleFileSelect(input) {
+      const label = document.getElementById('fileLabel');
+      if (input.files.length) {
+        label.textContent = '✓ ' + input.files[0].name;
+        label.style.display = 'block';
+        label.style.color = 'var(--teal)';
+      }
+    }
+  </script>
+</body>
+</html>

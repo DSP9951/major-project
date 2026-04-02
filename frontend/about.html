@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoiceBridge AI — About</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="noise-overlay"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <nav class="page-nav">
+    <a href="index.html" class="page-nav-brand">◈ VoiceBridge AI</a>
+    <div class="page-nav-links">
+      <a href="index.html">← Home</a>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+
+    <div class="about-hero">
+      <h1>About VoiceBridge AI</h1>
+      <p>A next-generation speech intelligence system that doesn't just hear — it understands.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:1.5rem;">
+      <div class="card-header" style="margin-bottom:1rem;">
+        <div class="card-icon">💡</div>
+        <div>
+          <div class="card-title">The Problem We Solve</div>
+        </div>
+      </div>
+      <p style="color:var(--text-muted);line-height:1.8;font-size:0.97rem;">
+        Traditional speech systems only <em style="color:var(--text);">"hear"</em> — they decode audio into text but miss context, 
+        grammar nuances, and pronunciation errors. VoiceBridge AI <em style="color:var(--teal);">"listens"</em> — using a 
+        Large Language Model to semantically refine transcription before translation, resulting in 
+        dramatically higher accuracy and natural-sounding output.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-header" style="margin-bottom:1rem;">
+        <div class="card-icon">⚙️</div>
+        <div>
+          <div class="card-title">Pipeline Architecture</div>
+          <div class="card-subtitle">3-stage neural processing</div>
+        </div>
+      </div>
+
+      <div class="pipeline-cards">
+        <div class="pipe-card">
+          <div class="pipe-num">1</div>
+          <div class="pipe-info">
+            <strong>Acoustic Decoding</strong>
+            <span>Faster-Whisper Medium converts raw audio into a preliminary text transcript with timestamps.</span>
+          </div>
+        </div>
+        <div class="pipe-card">
+          <div class="pipe-num">2</div>
+          <div class="pipe-info">
+            <strong>Semantic Refinement</strong>
+            <span>Gemini LLM corrects grammar, fills contextual gaps, and resolves pronunciation ambiguities.</span>
+          </div>
+        </div>
+        <div class="pipe-card">
+          <div class="pipe-num">3</div>
+          <div class="pipe-info">
+            <strong>Contextual Translation</strong>
+            <span>NLLB-200 / Google Translate produces natural, context-aware output in 200+ target languages.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row" style="margin-top:2rem;">
+        <a href="record.html" class="btn-primary">Try It Now →</a>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

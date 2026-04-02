@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoiceBridge AI — Translate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/app.js"></script>
+</head>
+<body>
+  <div class="noise-overlay"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <nav class="page-nav">
+    <a href="index.html" class="page-nav-brand">◈ VoiceBridge AI</a>
+    <div class="page-nav-links">
+      <a href="transcription.html">← Back</a>
+      <a href="index.html">Home</a>
+    </div>
+  </nav>
+
+  <!-- Progress -->
+  <div class="progress-bar">
+    <div class="prog-step done">
+      <div class="prog-dot">✓</div>
+      <span class="prog-label">Record</span>
+    </div>
+    <div class="prog-line done"></div>
+    <div class="prog-step done">
+      <div class="prog-dot">✓</div>
+      <span class="prog-label">Transcribe</span>
+    </div>
+    <div class="prog-line done"></div>
+    <div class="prog-step done">
+      <div class="prog-dot">✓</div>
+      <span class="prog-label">Refine</span>
+    </div>
+    <div class="prog-line done"></div>
+    <div class="prog-step active">
+      <div class="prog-dot">4</div>
+      <span class="prog-label">Translate</span>
+    </div>
+  </div>
+
+  <div class="page-wrap">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">🌐</div>
+        <div>
+          <div class="card-title">Step 4 — Translation</div>
+          <div class="card-subtitle">Select a target language and generate translation</div>
+        </div>
+      </div>
+
+      <label class="field-label">Target Language</label>
+      <select id="lang" class="styled-select" style="margin-bottom:1.5rem;">
+        <option value="tel_Telu">🇮🇳 Telugu</option>
+        <option value="hin_Deva">🇮🇳 Hindi</option>
+        <option value="tam_Taml">🇮🇳 Tamil</option>
+        <option value="eng_Latn">🇬🇧 English</option>
+        <option value="fra_Latn">🇫🇷 French</option>
+        <option value="spa_Latn">🇪🇸 Spanish</option>
+        <option value="deu_Latn">🇩🇪 German</option>
+        <option value="jpn_Jpan">🇯🇵 Japanese</option>
+        <option value="ara_Arab">🇸🇦 Arabic</option>
+      </select>
+
+      <button class="btn-primary" onclick="translateText()" style="width:100%;margin-bottom:1.75rem;">
+        Generate Translation →
+      </button>
+
+      <!-- Loader (hidden by default) -->
+      <div class="loader-wrap" id="loader" style="display:none;">
+        <div class="spinner"></div>
+        <span class="loader-text">Translating (Google Translate)…</span>
+      </div>
+
+      <!-- Result -->
+      <div id="resultSection" style="display:none;">
+        <div class="output-label">
+          🌐 Translated Output
+          <span class="badge badge-trans">Google Translate</span>
+        </div>
+        <div id="translated" class="output-box translated"></div>
+
+        <div class="action-row" style="margin-top:1.5rem;">
+          <button class="btn-ghost" onclick="copyTranslation()">📋 Copy</button>
+          <a href="record.html" class="btn-teal">🔁 New Recording</a>
+        </div>
+      </div>
+
+      <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);text-align:center;">
+        <a href="index.html" style="font-size:0.82rem;color:var(--text-muted);text-decoration:none;">↩ Start Over</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function translateText() {
+      const lang = document.getElementById('lang').value;
+      const text = localStorage.getItem('refined') || localStorage.getItem('raw');
+
+      if (!text) {
+        alert('No transcription found. Please go back and transcribe first.');
+        return;
+      }
+
+      document.getElementById('loader').style.display = 'flex';
+      document.getElementById('resultSection').style.display = 'none';
+
+      try {
+        const res = await fetch(`${API_URL}/translate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: text, target_lang: lang, src_lang: 'auto' })
+        });
+
+        if (!res.ok) throw new Error(`Server error: ${res.status}`);
+
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+
+        document.getElementById('translated').textContent = data.translation;
+        document.getElementById('resultSection').style.display = 'block';
+      } catch (e) {
+        alert('Translation Error: ' + e.message);
+      } finally {
+        document.getElementById('loader').style.display = 'none';
+      }
+    }
+
+    function copyTranslation() {
+      const text = document.getElementById('translated').textContent;
+      navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+    }
+  </script>
+</body>
+</html>

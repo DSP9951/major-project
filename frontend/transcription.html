@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoiceBridge AI — Transcription</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/app.js"></script>
+</head>
+<body>
+  <div class="noise-overlay"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <nav class="page-nav">
+    <a href="index.html" class="page-nav-brand">◈ VoiceBridge AI</a>
+    <div class="page-nav-links">
+      <a href="record.html">← Back</a>
+      <a href="index.html">Home</a>
+    </div>
+  </nav>
+
+  <!-- Progress -->
+  <div class="progress-bar">
+    <div class="prog-step done">
+      <div class="prog-dot">✓</div>
+      <span class="prog-label">Record</span>
+    </div>
+    <div class="prog-line done"></div>
+    <div class="prog-step active">
+      <div class="prog-dot">2</div>
+      <span class="prog-label">Transcribe</span>
+    </div>
+    <div class="prog-line"></div>
+    <div class="prog-step active">
+      <div class="prog-dot">3</div>
+      <span class="prog-label">Refine</span>
+    </div>
+    <div class="prog-line"></div>
+    <div class="prog-step">
+      <div class="prog-dot">4</div>
+      <span class="prog-label">Translate</span>
+    </div>
+  </div>
+
+  <div class="page-wrap">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon">📝</div>
+        <div>
+          <div class="card-title">Step 2 & 3 — Transcription</div>
+          <div class="card-subtitle">Raw output + AI-refined text from Gemini</div>
+        </div>
+      </div>
+
+      <!-- Raw Output -->
+      <div style="margin-bottom:1.75rem;">
+        <div class="output-label">
+          🎙️ Raw Whisper Output
+          <span class="badge badge-raw">Whisper Medium</span>
+        </div>
+        <div id="rawText" class="output-box loading">Loading transcription…</div>
+      </div>
+
+      <!-- AI Output -->
+      <div style="margin-bottom:1rem;">
+        <div class="output-label">
+          ✨ AI Refined Output
+          <span class="badge badge-ai">Gemini LLM</span>
+        </div>
+        <div id="refinedText" class="output-box ai loading">Refining with AI…</div>
+      </div>
+
+      <div class="action-row">
+        <a href="record.html" class="btn-ghost">🔁 Record Again</a>
+        <a href="translate.html" class="btn-primary">Proceed to Translation →</a>
+      </div>
+
+      <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);text-align:center;">
+        <a href="index.html" style="font-size:0.82rem;color:var(--text-muted);text-decoration:none;">↩ Start Over</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
